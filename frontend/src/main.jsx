@@ -9,4 +9,7 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8f72f8f263b3acbd6048300b604a96e39ba4d7ce
