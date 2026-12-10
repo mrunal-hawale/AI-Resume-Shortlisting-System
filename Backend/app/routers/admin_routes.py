@@ -52,4 +52,8 @@ def get_shortlisted_candidates(job_id: int):
             )
         )
 
+<<<<<<< HEAD
     return results
+=======
+    return results
+>>>>>>> 8f72f8f263b3acbd6048300b604a96e39ba4d7ce

@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from app.config import MAX_FILE_SIZE_KB, ALLOWED_EXTENSIONS
+=======
+from fastapi import APIRouter, UploadFile, File, Form
+from app.utils.file_validator import validate_resume_file
+>>>>>>> 8f72f8f263b3acbd6048300b604a96e39ba4d7ce
 from app.schemas.resume_schema import UploadResponse
 
 router = APIRouter(prefix="/user", tags=["User APIs"])
@@ -12,6 +17,7 @@ async def upload_resume(
     candidate_name: str = Form(...),
     file: UploadFile = File(...)
 ):
+<<<<<<< HEAD
     # 1. Validate file extension
     if not file.filename.lower().endswith(ALLOWED_EXTENSIONS):
         raise HTTPException(
@@ -33,6 +39,12 @@ async def upload_resume(
     await file.seek(0)
 
     # 3. Save resume metadata in memory for testing
+=======
+    # 1. Validate extension and KB size via utils/file_validator.py
+    file_size_kb = await validate_resume_file(file)
+
+    # 2. Save resume metadata in memory for testing
+>>>>>>> 8f72f8f263b3acbd6048300b604a96e39ba4d7ce
     resume_record = {
         "resume_id": len(resumes_db) + 1,
         "candidate_name": candidate_name,
@@ -47,4 +59,9 @@ async def upload_resume(
         filename=file.filename,
         file_size_kb=file_size_kb,
         message="Resume validated and uploaded successfully!"
+<<<<<<< HEAD
     )
+=======
+    )
+
+>>>>>>> 8f72f8f263b3acbd6048300b604a96e39ba4d7ce
