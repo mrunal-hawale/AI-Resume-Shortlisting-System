@@ -1,12 +1,17 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
 import AdminDashboard from "./pages/Admin/AdminDashboard.jsx";
+import CandidateDashboard from "./pages/Candidate/CandidateDashboard.jsx";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Navigate to="/candidate" replace />} />
         <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/candidate" element={<CandidateDashboard />} />
       </Routes>
     </BrowserRouter>
   );

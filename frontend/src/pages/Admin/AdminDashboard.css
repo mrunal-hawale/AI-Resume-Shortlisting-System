@@ -133,3 +133,108 @@ th {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Active sidebar menu */
+
+.sidebar li.active {
+  background: #334a80;
+  border-left: 4px solid #60a5fa;
+}
+
+/* Search and filter */
+
+.filter-container {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.filter-container input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+}
+
+.filter-container input:focus {
+  border-color: #2563eb;
+}
+
+.filter-container select {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+/* Table wrapper */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+/* Status labels */
+
+.status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status.shortlisted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Action buttons */
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.action-buttons button {
+  border: none;
+  padding: 8px 10px;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.shortlist-btn {
+  background: #16a34a;
+}
+
+.reject-btn {
+  background: #dc2626;
+}
+
+.shortlist-btn:hover,
+.reject-btn:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .filter-container {
+    flex-direction: column;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+
