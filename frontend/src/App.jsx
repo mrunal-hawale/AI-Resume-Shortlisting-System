@@ -1,46 +1,25 @@
 import { useState } from "react";
-import { uploadResume } from "./api";
+import "./App.css";
+import Login from "./pages/Login";
+import CandidateDashboard from "./pages/Candidate/CandidateDashboard";
+import AdminDashboard from "./pages/Admin/AdminDashboard";
 
-function CandidateUploadForm() {
-  const [candidateName, setCandidateName] = useState("");
-  const [file, setFile] = useState(null);
-  const [statusMessage, setStatusMessage] = useState("");
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!file) {
-      setStatusMessage("Please select a .pdf or .docx file.");
-      return;
-    }
-
-    try {
-      setStatusMessage("Uploading...");
-      const result = await uploadResume(candidateName, file);
-      setStatusMessage(`${result.message} (ID: ${result.resume_id}, Size: ${result.file_size_kb} KB)`);
-    } catch (error) {
-      setStatusMessage(`Error: ${error.message}`);
-    }
-  };
+function App() {
+  const [role, setRole] = useState("candidate"); // "login" | "candidate" | "admin"
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Candidate Name"
-        value={candidateName}
-        onChange={(e) => setCandidateName(e.target.value)}
-        required
-      />
-      <input
-        type="file"
-        accept=".pdf,.docx"
-        onChange={(e) => setFile(e.target.files[0])}
-        required
-      />
-      <button type="submit">Upload Resume</button>
-      {statusMessage && <p>{statusMessage}</p>}
-    </form>
+    <div>
+      <header style={{ display: "flex", gap: "10px", padding: "10px 20px", background: "#1e293b", color: "#fff" }}>
+        <button onClick={() => setRole("login")}>Login</button>
+        <button onClick={() => setRole("candidate")}>Candidate Dashboard</button>
+        <button onClick={() => setRole("admin")}>Admin Dashboard</button>
+      </header>
+
+      {role === "login" && <Login onSelectRole={setRole} />}
+      {role === "candidate" && <CandidateDashboard />}
+      {role === "admin" && <AdminDashboard />}
+    </div>
   );
 }
 
-export default CandidateUploadForm;
+export default App;

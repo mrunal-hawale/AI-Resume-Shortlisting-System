@@ -1,6 +1,6 @@
 const API_BASE_URL = "http://127.0.0.1:8000";
 
-// 1. Candidate Resume Upload (matches POST /user/upload-resume)
+// Used by CandidateDashboard.jsx -> POST /user/upload-resume
 export async function uploadResume(candidateName, file) {
   const formData = new FormData();
   formData.append("candidate_name", candidateName);
@@ -18,8 +18,8 @@ export async function uploadResume(candidateName, file) {
   return data;
 }
 
-// 2. Admin Shortlisting / Job Query (adjust endpoint path to match your /docs)
-export async function fetchShortlistedCandidates(jobPayload) {
+// Used by AdminDashboard.jsx -> match path & payload to admin_routes.py / job_schema.py
+export async function shortlistCandidates(jobPayload) {
   const response = await fetch(`${API_BASE_URL}/admin/shortlist`, {
     method: "POST",
     headers: {
@@ -30,7 +30,7 @@ export async function fetchShortlistedCandidates(jobPayload) {
 
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.detail || "Failed to fetch shortlisted candidates.");
+    throw new Error(data.detail || "Shortlisting request failed.");
   }
   return data;
 }
