@@ -1,30 +1,46 @@
+import { useState } from "react";
+import { uploadResume } from "./api";
 
-import Login from "./pages/Login";
+function CandidateUploadForm() {
+  const [candidateName, setCandidateName] = useState("");
+  const [file, setFile] = useState(null);
+  const [statusMessage, setStatusMessage] = useState("");
 
-function App() {
-  return <Login />;
-}
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!file) {
+      setStatusMessage("Please select a .pdf or .docx file.");
+      return;
+    }
 
-export default App;
+    try {
+      setStatusMessage("Uploading...");
+      const result = await uploadResume(candidateName, file);
+      setStatusMessage(`${result.message} (ID: ${result.resume_id}, Size: ${result.file_size_kb} KB)`);
+    } catch (error) {
+      setStatusMessage(`Error: ${error.message}`);
+    }
+  };
 
-
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-
-import Login from "./pages/Login.jsx";
-import AdminDashboard from "./pages/Admin/AdminDashboard.jsx";
-import CandidateDashboard from "./pages/Candidate/CandidateDashboard.jsx";
-
-function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/candidate" element={<CandidateDashboard />} />
-      </Routes>
-    </BrowserRouter>
+    <form onSubmit={handleSubmit}>
+      <input
+        type="text"
+        placeholder="Candidate Name"
+        value={candidateName}
+        onChange={(e) => setCandidateName(e.target.value)}
+        required
+      />
+      <input
+        type="file"
+        accept=".pdf,.docx"
+        onChange={(e) => setFile(e.target.files[0])}
+        required
+      />
+      <button type="submit">Upload Resume</button>
+      {statusMessage && <p>{statusMessage}</p>}
+    </form>
   );
 }
 
-export default App;
+export default CandidateUploadForm;
