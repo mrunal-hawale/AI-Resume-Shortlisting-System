@@ -1,4 +1,12 @@
 
+import Login from "./pages/Login";
+
+function App() {
+  return <Login />;
+}
+
+export default App;
+
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
