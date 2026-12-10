@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+'<<<<<<<<< Temporary merge branch 1
 
 import { useState } from "react";
 
@@ -50,7 +50,7 @@ function Login() {
 }
 
 export default Login;
-=======
+=========
 
 import { useState } from "react";
 
@@ -102,4 +102,4 @@ function Login() {
 }
 
 export default Login;
->>>>>>> 8f72f8f263b3acbd6048300b604a96e39ba4d7ce
+>>>>>>>>> Temporary merge branch 2
